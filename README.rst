@@ -5,7 +5,8 @@ Wedie is a minimal native macOS plain-text editor. It opens with an empty
 document, provides a full-window writing area, and keeps character count,
 encoding, and line-ending information in a small status bar. Settings include
 five themes, editor text size, defaults for new documents, and an option to
-hide the title bar and traffic lights.
+hide the status bar, compact editor spacing, or hide the title bar and traffic
+lights.
 
 build & run
 -------------

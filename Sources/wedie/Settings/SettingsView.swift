@@ -7,6 +7,10 @@ struct SettingsView: View {
     private var themeName = EditorTheme.rosePine.rawValue
     @AppStorage("editorFontSize")
     private var editorFontSize = 14.0
+    @AppStorage("hideStatusBar")
+    private var hideStatusBar = false
+    @AppStorage("compactEditorSpacing")
+    private var compactEditorSpacing = false
     @AppStorage(DocumentDefaults.encodingKey)
     private var defaultEncoding = DocumentEncoding.utf8.rawValue
     @AppStorage(DocumentDefaults.lineEndingKey)
@@ -21,86 +25,118 @@ struct SettingsView: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text("Writing space")
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                Text("Settings")
                     .font(.title2.weight(.semibold))
                     .foregroundStyle(palette.text)
-                Text("Personalize your writing space.")
-                    .font(.callout)
-                    .foregroundStyle(palette.muted)
-            }
+                    .padding(.bottom, 8)
 
-            VStack(alignment: .leading, spacing: 14) {
-                sectionTitle("Appearance")
-
-                Picker("Theme", selection: $themeName) {
-                    ForEach(EditorTheme.allCases) { option in
-                        HStack(spacing: 8) {
-                            Circle()
-                                .fill(option.palette.accent)
-                                .frame(width: 8, height: 8)
-                            Text(option.title)
+                section("Appearance") {
+                    Picker("Theme", selection: $themeName) {
+                        ForEach(EditorTheme.allCases) { option in
+                            Text(option.title).tag(option.rawValue)
                         }
-                        .tag(option.rawValue)
                     }
-                }
+                    .pickerStyle(.menu)
+                    .glassDropdown()
 
-                VStack(spacing: 6) {
-                    HStack {
-                        Text("Editor text size")
-                        Spacer()
+                    HStack(spacing: 12) {
+                        Text("Text size")
+                        Slider(value: $editorFontSize, in: 12...28, step: 1)
+                            .frame(maxWidth: 170)
                         Text("\(Int(editorFontSize)) pt")
                             .monospacedDigit()
                             .foregroundStyle(palette.muted)
-                    }
-                    Slider(value: $editorFontSize, in: 12...28, step: 1)
-                        .accessibilityLabel("Editor text size")
-                }
-            }
-            .padding(16)
-            .background(palette.surface, in: RoundedRectangle(cornerRadius: 9))
-
-            VStack(alignment: .leading, spacing: 14) {
-                sectionTitle("New documents")
-
-                Picker("Encoding", selection: $defaultEncoding) {
-                    ForEach(DocumentEncoding.allCases) { option in
-                        Text(option.name).tag(option.rawValue)
+                            .frame(width: 36, alignment: .trailing)
                     }
                 }
 
-                Picker("Line endings", selection: $defaultLineEnding) {
-                    ForEach(LineEnding.allCases) { option in
-                        Text(option.name).tag(option.rawValue)
+                section("New documents") {
+                    Picker("Encoding", selection: $defaultEncoding) {
+                        ForEach(DocumentEncoding.allCases) { option in
+                            Text(option.name).tag(option.rawValue)
+                        }
                     }
+                    .pickerStyle(.menu)
+                    .glassDropdown()
+
+                    Picker("Line endings", selection: $defaultLineEnding) {
+                        ForEach(LineEnding.allCases) { option in
+                            Text(option.name).tag(option.rawValue)
+                        }
+                    }
+                    .pickerStyle(.menu)
+                    .glassDropdown()
+                }
+
+                section("Minimal interface") {
+                    settingToggle("Hide status bar", isOn: $hideStatusBar)
+                    settingToggle("Compact editor spacing", isOn: $compactEditorSpacing)
+                    settingToggle(
+                        "Hide title bar and traffic lights",
+                        isOn: $hideTitlebarAndTrafficLights
+                    )
                 }
             }
-            .padding(16)
-            .background(palette.surface, in: RoundedRectangle(cornerRadius: 9))
 
-            VStack(alignment: .leading, spacing: 12) {
-                sectionTitle("Window")
-                Toggle(
-                    "Hide title bar and traffic lights",
-                    isOn: $hideTitlebarAndTrafficLights
-                )
-                .toggleStyle(.switch)
-            }
-            .padding(16)
-            .background(palette.surface, in: RoundedRectangle(cornerRadius: 9))
+            .padding(.horizontal, 24)
+            .padding(.vertical, 20)
         }
-        .padding(24)
-        .frame(width: 440, alignment: .leading)
-        .background(palette.base.ignoresSafeArea())
+        .frame(width: 440)
+        .background(palette.base)
         .tint(palette.accent)
         .foregroundStyle(palette.text)
         .preferredColorScheme(theme.colorScheme)
+        .scrollContentBackground(.hidden)
     }
 
-    private func sectionTitle(_ title: String) -> some View {
-        Text(title.uppercased())
-            .font(.caption.weight(.semibold))
-            .foregroundStyle(palette.muted)
+    private func section<Content: View>(
+        _ title: String,
+        @ViewBuilder content: () -> Content
+    ) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(title)
+                .font(.callout.weight(.semibold))
+                .foregroundStyle(palette.muted)
+
+            VStack(spacing: 10, content: content)
+        }
+        .padding(.vertical, 14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .overlay(alignment: .bottom) {
+            Rectangle()
+                .fill(palette.separator)
+                .frame(height: 1)
+        }
+    }
+
+    private func settingToggle(
+        _ title: String,
+        isOn: Binding<Bool>
+    ) -> some View {
+        HStack {
+            Text(title)
+            Spacer()
+            Toggle(title, isOn: isOn)
+                .labelsHidden()
+                .toggleStyle(.switch)
+        }
+    }
+
+}
+
+private extension View {
+    @ViewBuilder
+    func glassDropdown() -> some View {
+#if compiler(>=6.2)
+        if #available(macOS 26.0, *) {
+            glassEffect(.regular, in: RoundedRectangle(cornerRadius: 8))
+        } else {
+            background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 8))
+        }
+#else
+        background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 8))
+#endif
     }
 }
