@@ -12,9 +12,5 @@ struct WedieApp: App {
         .commands {
             WedieCommands(windowTabSupport: windowTabSupport)
         }
-
-        Settings {
-            SettingsView()
-        }
     }
 }

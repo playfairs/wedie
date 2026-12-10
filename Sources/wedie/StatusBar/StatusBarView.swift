@@ -2,15 +2,23 @@ import SwiftUI
 
 struct StatusBarView: View {
     let text: String
+    let cursorPosition: EditorCursorPosition
     @Binding var encoding: DocumentEncoding
     @Binding var lineEnding: LineEnding
     let palette: EditorPalette
 
     var body: some View {
         HStack(spacing: 12) {
-            Text("\(CharacterCounter.count(in: text)) characters")
+            HStack(spacing: 12) {
+                Text("\(CharacterCounter.count(in: text)) characters")
+                Text("\(LineCounter.count(in: text)) lines")
+            }
+            .foregroundStyle(palette.muted)
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            Text("Ln \(cursorPosition.line), Col \(cursorPosition.column)")
                 .foregroundStyle(palette.muted)
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .fixedSize()
 
             Menu {
                 ForEach(DocumentEncoding.allCases) { option in

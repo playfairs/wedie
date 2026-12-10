@@ -9,6 +9,7 @@ struct WedieDocument: FileDocument {
 
     static var readableContentTypes: [UTType] { [.plainText] }
     static var writableContentTypes: [UTType] { [.plainText] }
+    static var autosavesInPlace: Bool { true }
 
     init(encoding: DocumentEncoding = .utf8, lineEnding: LineEnding = .lf) {
         self.encoding = encoding

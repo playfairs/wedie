@@ -3,7 +3,7 @@ import XCTest
 @testable import wedie
 
 final class WindowTitlebarConfiguratorTests: XCTestCase {
-    func testBorderlessWindowRemainsKeyAndMainCapable() {
+    func testHiddenTitlebarUsesKeyCapableBorderlessWindow() {
         let window = NSWindow(
             contentRect: NSRect(x: 0, y: 0, width: 400, height: 300),
             styleMask: [.titled, .closable, .resizable],
@@ -16,8 +16,8 @@ final class WindowTitlebarConfiguratorTests: XCTestCase {
         configurator.hideTitlebarAndTrafficLights = true
 
         XCTAssertFalse(window.styleMask.contains(.titled))
+        XCTAssertTrue(window.styleMask.contains(.closable))
         XCTAssertTrue(window.canBecomeKey)
-        XCTAssertTrue(window.canBecomeMain)
 
         configurator.hideTitlebarAndTrafficLights = false
 

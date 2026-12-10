@@ -22,6 +22,7 @@ final class TitlebarConfigurationView: NSView {
     private var originalTitleVisibility = NSWindow.TitleVisibility.visible
     private var originalMovableByWindowBackground = false
     private var originalTitled = true
+    private var windowObserver: NSObjectProtocol?
 
     var hideTitlebarAndTrafficLights = false {
         didSet {
@@ -31,7 +32,29 @@ final class TitlebarConfigurationView: NSView {
 
     override func viewDidMoveToWindow() {
         super.viewDidMoveToWindow()
+        if let windowObserver {
+            NotificationCenter.default.removeObserver(windowObserver)
+            self.windowObserver = nil
+        }
+
+        if let window {
+            windowObserver = NotificationCenter.default.addObserver(
+                forName: NSWindow.didBecomeKeyNotification,
+                object: window,
+                queue: .main
+            ) { [weak self] _ in
+                DispatchQueue.main.async {
+                    self?.updateWindowAppearance()
+                }
+            }
+        }
         updateWindowAppearance()
+    }
+
+    deinit {
+        if let windowObserver {
+            NotificationCenter.default.removeObserver(windowObserver)
+        }
     }
 
     private func updateWindowAppearance() {
@@ -51,11 +74,14 @@ final class TitlebarConfigurationView: NSView {
         var styleMask = window.styleMask
         if hideTitlebarAndTrafficLights {
             _ = BorderlessWindowSupport.install
+            window.tabGroup?.removeWindow(window)
             styleMask.remove(.titled)
             styleMask.remove(.fullSizeContentView)
         } else {
             if originalTitled {
                 styleMask.insert(.titled)
+            } else {
+                styleMask.remove(.titled)
             }
             if originalFullSizeContentView {
                 styleMask.insert(.fullSizeContentView)
@@ -74,7 +100,6 @@ final class TitlebarConfigurationView: NSView {
             window.standardWindowButton(button)?.isHidden = hideTitlebarAndTrafficLights
         }
     }
-
 }
 
 private enum BorderlessWindowSupport {

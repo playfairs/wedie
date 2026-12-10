@@ -3,10 +3,9 @@ Wedie
 
 Wedie is a minimal native macOS plain-text editor. It opens with an empty
 document, provides a full-window writing area, and keeps character count,
-encoding, and line-ending information in a small status bar. Settings include
-five themes, editor text size, defaults for new documents, and an option to
-hide the status bar, compact editor spacing, or hide the title bar and traffic
-lights.
+encoding, and line-ending information in a small status bar. Saved documents
+autosave in place as you edit. The menu bar provides theme selection, text
+size, minimal-interface options, and defaults for new documents.
 
 build & run
 -------------
@@ -18,6 +17,11 @@ Requires macOS 14 or later and Swift 5.10 or later.
    nix develop
    just --list
    just run
+
+Use ``File > Open File…`` or ``Command-O`` to open a plain-text file in the
+current window. New documents need to be saved once before autosaving can
+write them to a location. With the title bar hidden, windows are borderless and
+``Command-T`` opens a separate window instead of creating a tab.
 
 tasks
 ------------

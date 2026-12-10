@@ -3,6 +3,10 @@ import XCTest
 @testable import wedie
 
 final class DocumentDefaultsTests: XCTestCase {
+    func testDocumentAutosavesInPlace() {
+        XCTAssertTrue(WedieDocument.autosavesInPlace)
+    }
+
     func testNewDocumentUsesSavedDefaults() throws {
         let suiteName = "wedie.tests.\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))

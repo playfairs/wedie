@@ -6,6 +6,9 @@ struct EditorView: View {
     @AppStorage("editorFontSize") private var editorFontSize = 14.0
     @AppStorage("hideStatusBar") private var hideStatusBar = false
     @AppStorage("compactEditorSpacing") private var compactEditorSpacing = false
+    @AppStorage("hideTitlebarAndTrafficLights")
+    private var hideTitlebarAndTrafficLights = false
+    @State private var cursorPosition = EditorCursorPosition()
 
     private var theme: EditorTheme {
         EditorTheme(rawValue: themeName) ?? .rosePine
@@ -13,18 +16,19 @@ struct EditorView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            TextEditor(text: $document.text)
-                .font(.system(size: CGFloat(editorFontSize), design: .monospaced))
-                .foregroundColor(theme.palette.text)
-                .tint(theme.palette.accent)
-                .scrollContentBackground(.hidden)
-                .padding(.horizontal, compactEditorSpacing ? 0 : 12)
-                .padding(.top, compactEditorSpacing ? 0 : 10)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            EditorTextView(
+                text: $document.text,
+                cursorPosition: $cursorPosition,
+                fontSize: CGFloat(editorFontSize),
+                palette: theme.palette
+            )
+            .padding(.horizontal, compactEditorSpacing ? 0 : 12)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
 
             if !hideStatusBar {
                 StatusBarView(
                     text: document.text,
+                    cursorPosition: cursorPosition,
                     encoding: $document.encoding,
                     lineEnding: $document.lineEnding,
                     palette: theme.palette
