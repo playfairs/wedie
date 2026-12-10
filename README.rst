@@ -1,11 +1,14 @@
-Wedie
+WeDie
 =====
 
-Wedie is a minimal native macOS plain-text editor. It opens with an empty
+The Simplest Text Editor for Minimalists.
+
+Wedie is a superminimal native macOS plain-text editor. It opens with an empty
 document, provides a full-window writing area, and keeps character count,
 encoding, and line-ending information in a small status bar. Saved documents
 autosave in place as you edit. The menu bar provides theme selection, text
-size, minimal-interface options, and defaults for new documents.
+size, minimalist options (disabling everything and making the window a 
+singular box for text and thats it), and defaults for new documents.
 
 build & run
 -------------
