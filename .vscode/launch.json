@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:wedie}",
+            "name": "Debug wedie",
+            "target": "wedie",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug wedie"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:wedie}",
+            "name": "Release wedie",
+            "target": "wedie",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release wedie"
+        }
+    ]
+}
