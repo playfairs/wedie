@@ -4,7 +4,7 @@ default:
     @just --list
 
 build:
-    swift build --product wedie
+    swift build
 
 test:
     env -u SDKROOT DEVELOPER_DIR="$(env -u DEVELOPER_DIR /usr/bin/xcode-select -p)" /usr/bin/xcrun swift test

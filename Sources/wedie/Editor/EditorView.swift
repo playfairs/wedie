@@ -1,12 +1,14 @@
 import SwiftUI
+import wedieModeUI
 
 struct EditorView: View {
     @Binding var document: WedieDocument
-    @AppStorage("editorTheme") private var themeName = EditorTheme.rosePine.rawValue
+    @AppStorage(SharedEditorSettings.themeKey)
+    private var themeName = SharedEditorSettings.defaultTheme
     @AppStorage("editorFontSize") private var editorFontSize = 14.0
-    @AppStorage("hideStatusBar") private var hideStatusBar = false
+    @AppStorage(SharedEditorSettings.hideStatusBarKey) private var hideStatusBar = false
     @AppStorage("compactEditorSpacing") private var compactEditorSpacing = false
-    @AppStorage("hideTitlebarAndTrafficLights")
+    @AppStorage(SharedEditorSettings.hideTitlebarKey)
     private var hideTitlebarAndTrafficLights = false
     @State private var cursorPosition = EditorCursorPosition()
 
@@ -37,9 +39,7 @@ struct EditorView: View {
         }
         .background(theme.palette.base)
         .overlay(alignment: .topLeading) {
-            WindowTitlebarConfigurator()
-                .frame(width: 0, height: 0)
-                .allowsHitTesting(false)
+            SharedWindowTitlebarConfigurator()
         }
         .preferredColorScheme(theme.colorScheme)
     }

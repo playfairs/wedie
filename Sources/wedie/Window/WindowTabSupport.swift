@@ -1,4 +1,5 @@
 import AppKit
+import wedieModeUI
 
 final class WindowTabSupport: NSObject, NSApplicationDelegate {
     private struct PendingTab {
@@ -14,7 +15,7 @@ final class WindowTabSupport: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         closeShortcutMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
             guard
-                UserDefaults.standard.bool(forKey: "hideTitlebarAndTrafficLights"),
+                UserDefaults.standard.bool(forKey: SharedEditorSettings.hideTitlebarKey),
                 !(NSApp.keyWindow is NSPanel),
                 event.charactersIgnoringModifiers?.lowercased() == "w",
                 event.modifierFlags.intersection(.deviceIndependentFlagsMask) == .command

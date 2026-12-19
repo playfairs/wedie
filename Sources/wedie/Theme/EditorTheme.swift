@@ -1,4 +1,5 @@
 import SwiftUI
+import wedieModeUI
 
 struct EditorPalette {
     let base: Color
@@ -10,34 +11,9 @@ struct EditorPalette {
     let separator: Color
 }
 
-enum EditorTheme: String, CaseIterable, Identifiable {
-    case rosePine
-    case rosePineDawn
-    case nord
-    case gruvboxDark
-    case catppuccinMocha
+typealias EditorTheme = SharedEditorTheme
 
-    var id: String { rawValue }
-
-    var title: String {
-        switch self {
-        case .rosePine:
-            "Rosé Pine"
-        case .rosePineDawn:
-            "Rosé Pine Dawn"
-        case .nord:
-            "Nord"
-        case .gruvboxDark:
-            "Gruvbox Dark"
-        case .catppuccinMocha:
-            "Catppuccin Mocha"
-        }
-    }
-
-    var colorScheme: ColorScheme {
-        self == .rosePineDawn ? .light : .dark
-    }
-
+extension SharedEditorTheme {
     var palette: EditorPalette {
         switch self {
         case .rosePine:
@@ -89,6 +65,36 @@ enum EditorTheme: String, CaseIterable, Identifiable {
                 text: Color(hex: 0xCDD6F4),
                 accent: Color(hex: 0xCBA6F7),
                 separator: Color(hex: 0x313244)
+            )
+        case .midnight:
+            EditorPalette(
+                base: Color(hex: 0x191B24),
+                surface: Color(hex: 0x151720),
+                muted: Color(hex: 0x7E8494),
+                subtle: Color(hex: 0xA7ADBC),
+                text: Color(hex: 0xDCE0EA),
+                accent: Color(hex: 0xAFA0F5),
+                separator: Color(hex: 0x292C38)
+            )
+        case .graphite:
+            EditorPalette(
+                base: Color(hex: 0x202020),
+                surface: Color(hex: 0x191919),
+                muted: Color(hex: 0x858585),
+                subtle: Color(hex: 0xB0B0B0),
+                text: Color(hex: 0xE2E2E2),
+                accent: Color(hex: 0x75BFFF),
+                separator: Color(hex: 0x353535)
+            )
+        case .paper:
+            EditorPalette(
+                base: Color(hex: 0xF5F3EE),
+                surface: Color(hex: 0xECEAE4),
+                muted: Color(hex: 0x88847D),
+                subtle: Color(hex: 0x6B675F),
+                text: Color(hex: 0x353535),
+                accent: Color(hex: 0x526FB0),
+                separator: Color(hex: 0xD9D5CC)
             )
         }
     }

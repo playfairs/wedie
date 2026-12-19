@@ -2,20 +2,32 @@ import AppKit
 import ObjectiveC.runtime
 import SwiftUI
 
-struct WindowTitlebarConfigurator: NSViewRepresentable {
-    @AppStorage("hideTitlebarAndTrafficLights")
-    private var hideTitlebarAndTrafficLights = false
+public struct SharedWindowTitlebarConfigurator: View {
+    @AppStorage(SharedEditorSettings.hideTitlebarKey)
+    private var hideTitlebar = false
+
+    public init() {}
+
+    public var body: some View {
+        TitlebarConfigurationRepresentable(hideTitlebar: hideTitlebar)
+            .frame(width: 0, height: 0)
+            .allowsHitTesting(false)
+    }
+}
+
+private struct TitlebarConfigurationRepresentable: NSViewRepresentable {
+    let hideTitlebar: Bool
 
     func makeNSView(context: Context) -> TitlebarConfigurationView {
         TitlebarConfigurationView()
     }
 
     func updateNSView(_ nsView: TitlebarConfigurationView, context: Context) {
-        nsView.hideTitlebarAndTrafficLights = hideTitlebarAndTrafficLights
+        nsView.hideTitlebar = hideTitlebar
     }
 }
 
-final class TitlebarConfigurationView: NSView {
+private final class TitlebarConfigurationView: NSView {
     private weak var configuredWindow: NSWindow?
     private var originalFullSizeContentView = false
     private var originalTitlebarAppearsTransparent = false
@@ -24,7 +36,7 @@ final class TitlebarConfigurationView: NSView {
     private var originalTitled = true
     private var windowObserver: NSObjectProtocol?
 
-    var hideTitlebarAndTrafficLights = false {
+    var hideTitlebar = false {
         didSet {
             updateWindowAppearance()
         }
@@ -72,7 +84,7 @@ final class TitlebarConfigurationView: NSView {
         }
 
         var styleMask = window.styleMask
-        if hideTitlebarAndTrafficLights {
+        if hideTitlebar {
             _ = BorderlessWindowSupport.install
             window.tabGroup?.removeWindow(window)
             styleMask.remove(.titled)
@@ -92,12 +104,12 @@ final class TitlebarConfigurationView: NSView {
         if window.styleMask != styleMask {
             window.styleMask = styleMask
         }
-        window.titleVisibility = hideTitlebarAndTrafficLights ? .hidden : originalTitleVisibility
-        window.titlebarAppearsTransparent = hideTitlebarAndTrafficLights || originalTitlebarAppearsTransparent
-        window.isMovableByWindowBackground = hideTitlebarAndTrafficLights || originalMovableByWindowBackground
+        window.titleVisibility = hideTitlebar ? .hidden : originalTitleVisibility
+        window.titlebarAppearsTransparent = hideTitlebar || originalTitlebarAppearsTransparent
+        window.isMovableByWindowBackground = hideTitlebar || originalMovableByWindowBackground
 
         for button in [NSWindow.ButtonType.closeButton, .miniaturizeButton, .zoomButton] {
-            window.standardWindowButton(button)?.isHidden = hideTitlebarAndTrafficLights
+            window.standardWindowButton(button)?.isHidden = hideTitlebar
         }
     }
 }

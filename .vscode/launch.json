@@ -19,6 +19,46 @@
             "target": "wedie",
             "configuration": "release",
             "preLaunchTask": "swift: Build Release wedie"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:wedie}",
+            "name": "Debug wedieagain",
+            "target": "wedieagain",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug wedieagain"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:wedie}",
+            "name": "Release wedieagain",
+            "target": "wedieagain",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release wedieagain"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:wedie}",
+            "name": "Debug wedie-launcher",
+            "target": "wedie-launcher",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug wedie-launcher"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:wedie}",
+            "name": "Release wedie-launcher",
+            "target": "wedie-launcher",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release wedie-launcher"
         }
     ]
 }

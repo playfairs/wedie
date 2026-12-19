@@ -1,15 +1,17 @@
 import AppKit
 import SwiftUI
+import wedieModeUI
 
 struct WedieCommands: Commands {
     let windowTabSupport: WindowTabSupport
     @Environment(\.newDocument) private var newDocument
     @Environment(\.openDocument) private var openDocument
-    @AppStorage("editorTheme") private var themeName = EditorTheme.rosePine.rawValue
+    @AppStorage(SharedEditorSettings.themeKey)
+    private var themeName = SharedEditorSettings.defaultTheme
     @AppStorage("editorFontSize") private var editorFontSize = 14.0
-    @AppStorage("hideStatusBar") private var hideStatusBar = false
+    @AppStorage(SharedEditorSettings.hideStatusBarKey) private var hideStatusBar = false
     @AppStorage("compactEditorSpacing") private var compactEditorSpacing = false
-    @AppStorage("hideTitlebarAndTrafficLights")
+    @AppStorage(SharedEditorSettings.hideTitlebarKey)
     private var hideTitlebarAndTrafficLights = false
     @AppStorage(DocumentDefaults.encodingKey)
     private var defaultEncoding = DocumentEncoding.utf8.rawValue
